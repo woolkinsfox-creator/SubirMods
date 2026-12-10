@@ -12,8 +12,10 @@ jobs:
           distribution: 'temurin'
       - name: Instalar Gradle 7.5.1 sin cache de GitHub
         run: |
-          wget -q https://gradle.org
-          unzip -q gradle-7.5.1-bin.zip -d /opt/gradle
+          URL_BASE="https://gradle.org"
+          ARCHIVO="gradle-7.5.1-bin.zip"
+          wget -q "${URL_BASE}/${ARCHIVO}"
+          unzip -q "${ARCHIVO}" -d /opt/gradle
           sudo ln -s /opt/gradle/gradle-7.5.1/bin/gradle /usr/local/bin/gradle
       - name: Compilar Mod
         run: gradle build
@@ -21,4 +23,3 @@ jobs:
         with:
           name: FollowerAddon-Mod
           path: build/libs/*.jar
-
